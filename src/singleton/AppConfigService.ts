@@ -6,12 +6,12 @@ export class AppConfigService {
     public readonly footer: string,
   ) {}
 
-  public static getInstance(): AppConfigService {
+  public static getInstance(
+    companyName: string,
+    footer: string,
+  ): AppConfigService {
     if (!AppConfigService.instance) {
-      AppConfigService.instance = new AppConfigService(
-        "Acme Inc.",
-        "Confidential",
-      );
+      AppConfigService.instance = new AppConfigService(companyName, footer);
     }
 
     return AppConfigService.instance;

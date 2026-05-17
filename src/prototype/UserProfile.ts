@@ -13,9 +13,7 @@ export class UserProfile implements UserProfilePrototype {
 
   clone(): UserProfilePrototype {
     return new UserProfile(this.username, this.department, {
-      canEditUsers: this.permissions.canEditUsers,
-      canApproveBudget: this.permissions.canApproveBudget,
-      canAccessInternalTools: this.permissions.canAccessInternalTools,
+      ...this.permissions,
     });
   }
 }
